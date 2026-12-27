@@ -1,0 +1,190 @@
+
+@media (max-width: 1050px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 5%;
+        gap: 18px;
+    }
+
+    .topbar__nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .topbar__nav::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        padding: 30px 5%;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .statistics-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .empty-state {
+        padding: 40px 15px;
+    }
+}
+
+
+/* ==============================
+   CLOTHING RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+    .clothing-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .clothing-header {
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .clothing-page {
+        padding: 30px 5%;
+    }
+
+    .clothing-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+
+    .clothing-stats {
+        gap: 12px;
+    }
+
+    .clothing-stat-card {
+        padding: 15px;
+    }
+
+    .clothing-stat-card h2 {
+        font-size: 23px;
+    }
+
+    .clothing-content {
+        padding: 15px;
+    }
+
+    .clothing-toolbar {
+        flex-direction: column;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .clothing-toolbar select {
+        width: 100%;
+    }
+
+    .clothing-modal {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .modal-actions button {
+        flex: 1;
+    }
+
+}
+
+
+/* ================================
+   INVENTORY RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .inventory-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .inventory-page {
+        padding: 30px 5%;
+    }
+
+    .inventory-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inventory-header .add-button {
+        width: 100%;
+    }
+
+    .inventory-stats {
+        gap: 12px;
+    }
+
+    .inventory-stat-card {
+        padding: 15px;
+    }
+
+    .inventory-stat-card h2 {
+        font-size: 23px;
+    }
+
+    .inventory-content {
+        padding: 15px;
+    }
+
+    .inventory-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inventory-toolbar .search-box {
+        max-width: none;
+    }
+
+    .inventory-toolbar select {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e19">
+  <meta name="description" content="Pusat pengelolaan aktivitas dan kebutuhan mahasiswa.">
+  <title>Mahasiswa App | Personal Student Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Mahasiswa App beranda">
+        <span class="brand-mark"><i data-lucide="layers-3"></i></span>
+        <span class="brand-copy">
+          <strong>Mahasiswa<span>.</span>App</strong>
+          <small>PERSONAL STUDENT WORKSPACE</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#dashboard">Overview</a>
+        <a class="nav-link" href="#applications">Applications</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+      <div class="topbar-right"><span class="status-dot"></span><span class="status-label">Workspace ready</span><button class="icon-button" type="button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i></button></div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </header>
+
+    <main id="dashboard">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> YOUR PERSONAL WORKSPACE</p>
+          <h1>Semua hal penting,<br><span>dalam satu ruang.</span></h1>
+          <p class="hero-description">Satu tempat untuk mengelola keuangan, perjalanan akademik, dan barang-barang pribadimu. Pilih ruang kerja yang ingin kamu buka.</p>
+          <a class="hero-link" href="#applications">Jelajahi aplikasi <i data-lucide="arrow-down-right"></i></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="orbit-core"><i data-lucide="command"></i></div>
+          <span class="float-icon float-wallet"><i data-lucide="wallet"></i></span>
+          <span class="float-icon float-book"><i data-lucide="book-open"></i></span>
+          <span class="float-icon float-box"><i data-lucide="package"></i></span>
+        </div>
+      </section>
+
+      <!-- Pilihan menu -->
+      <section class="applications-section" id="applications">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR TOOLKIT</p>
+            <h2>Ruang kerjamu</h2>
+            <p class="section-description">Tiga aplikasi, tiga kebutuhan, satu ekosistem.</p>
+          </div>
+          <span class="module-count">03 MODULES <i data-lucide="grid-2x2"></i></span>
+        </div>
+
+        <div class="app-grid">
+          <a class="app-card finance-card" href="Finance-smartbudget/index.html">
+            <div class="card-top">
+              <span class="app-icon">
+                <i data-lucide="wallet"></i>
+              </span>
+              <span class="open-icon">
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+            <div class="card-content">
+              <span class="card-kicker">01 / FINANCE</span>
+              <h3>Finance Management</h3>
+              <p>Atur pemasukan, pengeluaran, anggaran, dan target tabungan dengan lebih terencana.</p>
+            </div>
+            <div class="card-footer">
+              <span>Open workspace</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </a>
+
+          <a class="app-card academic-card" href="Mahasiswa-hub/index.html">
+            <div class="card-top">
+              <span class="app-icon">
+                <i data-lucide="graduation-cap"></i>
+              </span>
+              <span class="open-icon">
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+            <div class="card-content">
+              <span class="card-kicker">02 / ACADEMIC</span>
+              <h3>Academic Management</h3>
+              <p>Kelola mata kuliah, jadwal, tugas, catatan, dan aktivitas perkuliahan.</p>
+            </div>
+            <div class="card-footer">
+              <span>Open workspace</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </a>
+
+          <a class="app-card inventory-card" href="My-inventory/index.html">
+            <div class="card-top">
+              <span class="app-icon">
+                <i data-lucide="package"></i>
+              </span>
+              <span class="open-icon">
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </div>
+            <div class="card-content">
+              <span class="card-kicker">03 / INVENTORY</span>
+              <h3>Inventory Management</h3>
+              <p>Catat dan pantau barang pribadi, pakaian, peminjaman, serta inventaris.</p>
+            </div>
+            <div class="card-footer">
+              <span>Open workspace</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Feedback Developer -->
+      <button type="button" class="feedback-strip" id="openFeedback">
+        <span class="feedback-icon">
+        <i data-lucide="mail"></i>
+        </span>
+          <span class="feedback-copy">
+            <strong>Kirim Feedback</strong>
+          <span>
+            Punya masukan atau menemukan bug?
+            Kirimkan catatanmu langsung kepada developer.
+          </span>
+          </span>
+        <span class="feedback-action">
+          <i data-lucide="arrow-up-right"></i>
+        </span>
+      </button>
+
+      <section class="bottom-strip" id="about">
+        <div class="bottom-icon">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div>
+          <h1>ABOUT APP</h1>
+          <strong>Dibangun untuk menemani perjalanan kuliahmu.</strong>
+          <p>Ruang kecil untuk membuat hari-hari lebih tertata
+             dan memudahkan kalian didalam mengatur keseharian.
+            </p>
+        </div>
+        <span class="version">MAHASISWA APP <b>•</b> V 1.0</span>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> Mahasiswa App</span><span>Ahmadkabirkhoirani | developer</span></footer>
+  </div>
+
+  <!-- Feedback Popup -->
+<dialog class="feedback-modal" id="feedbackModal"
+        aria-labelledby="feedbackTitle">
+
+    <div class="feedback-modal-content">
+
+        <div class="feedback-modal-header">
+
+            <div class="feedback-modal-icon">
+                <i data-lucide="message-square-text"></i>
+            </div>
+
+            <button type="button"
+                    class="feedback-close"
+                    id="closeFeedback"
+                    aria-label="Tutup feedback">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <p class="eyebrow">
+            <span></span> DEVELOPER FEEDBACK
+        </p>
+
+        <h2 id="feedbackTitle">Kirim Feedback</h2>
+
+        <p class="feedback-description">
+            Masukanmu membantu pengembangan Mahasiswa.App
+            menjadi lebih baik.
+        </p>
+
+        <form id="feedbackForm">
+
+            <div class="feedback-field">
+                <label for="feedbackName">Nama</label>
+
+                <input type="text"
+                       id="feedbackName"
+                       placeholder="Masukkan nama kamu"
+                       maxlength="60"
+                       required>
+            </div>
+
+            <div class="feedback-field">
+                <label for="feedbackCategory">Kategori</label>
+
+                <select id="feedbackCategory" required>
+                    <option value="" disabled selected>
+                        Pilih kategori feedback
+                    </option>
+
+                    <option value="Saran fitur">Saran fitur</option>
+                    <option value="Laporan bug">Laporan bug</option>
+                    <option value="Tampilan UI/UX">Tampilan UI/UX</option>
+                    <option value="Masukan lainnya">Masukan lainnya</option>
+                </select>
+            </div>
+
+            <div class="feedback-field">
+                <label for="feedbackNote">Catatan / Note</label>
+
+                <textarea id="feedbackNote"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Tuliskan feedback kamu di sini..."
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="feedback-submit">
+                <i data-lucide="send"></i>
+                Kirim via WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- DEVELOPER NOTES -->
+<dialog class="developer-notes" id="developerNotes"
+        aria-labelledby="developerNotesTitle">
+
+    <div class="developer-notes-content">
+
+        <div class="developer-notes-header">
+
+            <div class="developer-notes-icon">
+                <i data-lucide="megaphone"></i>
+            </div>
+
+            <button type="button"
+                    class="feedback-close"
+                    id="closeDeveloperNotes"
+                    aria-label="Tutup catatan developer">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <p class="eyebrow">
+            <span></span> DEVELOPER ANNOUNCEMENT
+        </p>
+
+        <h2 id="developerNotesTitle">Developer Notes</h2>
+
+        <p class="developer-notes-message">
+            Selamat datang di Mahasiswa.App!
+            Terima kasih telah menggunakan aplikasi ini.
+            Mahasiswa.App akan terus dikembangkan untuk
+            membantu kamu mengelola kebutuhan perkuliahan
+            dan aktivitas sehari-hari.
+        </p>
+
+        <!-- Ubah bagian info-standar untuk mengganti warna 
+         standar untuk biru, danger untuk merah, dan special untuk kuning -->
+      <div class="developer-notes-info info-standard">
+      <i data-lucide="info"></i>
+        <p>
+          Download aplikasi google kalender agar noifikasi deadline tugas mudah diatur,
+          karena pembuatan deadline sudah terintegrasi dengan g.calendar
+        </p>
+      </div>
+
+      <div class="developer-notes-info info-danger">
+      <i data-lucide="alert-circle"></i>
+        <p>
+        Perhatian! Jangan melakukan reset data sebelum
+        mencadangkan data penting.
+        </p>
+      </div>
+
+      <!-- <div class="developer-notes-info info-special">
+      <i data-lucide="sparkles"></i>
+        <p>
+        Fitur baru telah tersedia di Mahasiswa.App!
+        </p>
+      </div> -->
+
+        <div class="developer-notes-footer">
+            <span>Mahasiswa.App • Developer</span>
+            <span class="notes-version">v1.0</span>
+        </div>
+
+        <button type="button"
+                class="developer-notes-button"
+                id="confirmDeveloperNotes">
+            <i data-lucide="check"></i>
+            Mengerti, lanjutkan
+        </button>
+
+    </div>
+
+</dialog>
+  <script src="app.js"></script>
+</body>
+</html>

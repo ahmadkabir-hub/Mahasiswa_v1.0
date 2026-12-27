@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MySpace Inventory | Dashboard</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/theme.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="topbar">
+        <div class="topbar__brand">
+            <i data-lucide="layers"></i>
+            <h2>MySpace</h2>
+        </div>
+
+        <nav class="topbar__nav">
+            <a href="../index.html" class="nav-link workspace-home-link" aria-label="Kembali ke dashboard Mahasiswa App">
+                <i data-lucide="arrow-left"></i>
+                Mahasiswa App
+            </a>
+
+            <a href="index.html" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="clothing.html" class="nav-link">
+                <i data-lucide="shirt"></i>
+                Clothing
+            </a>
+
+            <a href="attendance.html" class="nav-link">
+                <i data-lucide="calendar-check"></i>
+                Attendance
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <i data-lucide="package"></i>
+                Inventory
+            </a>
+
+            <a href="history.html" class="nav-link">
+                <i data-lucide="history"></i>
+                History
+            </a>
+
+            <a href="setting.html" class="nav-link">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+
+        <section class="welcome-section">
+            <div>
+                <p class="section-subtitle">PERSONAL INVENTORY</p>
+                <h1>Welcome Back!</h1>
+                <p class="welcome-description">
+                    Kelola barang-barang pribadi Kamu di satu tempat.
+                </p>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="shirt"></i>
+                </div>
+                <p>Total Pakaian</p>
+                <h2 id="total-clothing">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="package"></i>
+                </div>
+                <p>Barang Lainnya</p>
+                <h2 id="other-items">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="handshake"></i>
+                </div>
+                <p>Barang Dipinjam</p>
+                <h2 id="borrowed-items">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="alert-circle"></i>
+                </div>
+                <p>Item Bermasalah</p>
+                <h2 id="issue-items">0</h2>
+            </div>
+
+        </section>
+
+
+<!-- Daily Notes -->
+<section class="notes-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Daily Notes</h2>
+            <p>Simpanlah pemikiran kecil dan pengingat Kamu.</p>
+        </div>
+    </div>
+
+    <div class="notes-editor">
+
+        <form id="notes-form">
+
+            <textarea
+                id="note-content"
+                placeholder="Write something you want to remember..."
+                maxlength="1000"
+                rows="4"
+                required
+            ></textarea>
+
+            <div class="notes-editor__footer">
+                <span>Maximum 1000 characters</span>
+
+               <div class="notes-actions">
+                    <button type="button" id="cancel-note-edit" hidden>
+                    Cancel
+                    </button>
+
+                    <button type="submit" class="notes-save-button" id="save-note-btn">
+                    <i data-lucide="plus"></i>
+                    <span>Save Note</span>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="notes-list" id="notes-list"></div>
+
+    <div class="notes-empty" id="notes-empty">
+        <i data-lucide="notebook-pen"></i>
+        <h3>No Notes Yet</h3>
+        <p>Catatan harian Anda akan muncul di sini.</p>
+    </div>
+
+</section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+    lucide.createIcons();
+    </script>
+
+</body>
+</html>

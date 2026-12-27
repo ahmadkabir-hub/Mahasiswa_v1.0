@@ -1,0 +1,367 @@
+
+/* ==============================
+   CLOTHING PAGE
+============================== */
+
+.clothing-page {
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.clothing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.add-button,
+.save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--accent);
+    color: #17171F;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.add-button:hover,
+.save-button:hover {
+    background: var(--accent-hover);
+    color: white;
+}
+
+.add-button i {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.clothing-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.clothing-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.clothing-stat-card span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.clothing-stat-card h2 {
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+
+/* ==============================
+   CLOTHING CONTENT
+============================== */
+
+.clothing-content {
+    margin-top: 35px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.clothing-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+    padding: 0 13px;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box i {
+    color: var(--text-secondary);
+    width: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 12px 0;
+}
+
+.clothing-toolbar select,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 11px 12px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+.clothing-toolbar select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.clothing-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.clothing-table th,
+.clothing-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.clothing-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.clothing-table td {
+    color: var(--text-primary);
+}
+
+.clothing-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.clothing-name-cell i {
+    width: 18px;
+    color: var(--accent);
+}
+
+.status-badge {
+    display: inline-block;
+    background: rgba(167, 139, 250, 0.12);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-button,
+.delete-button,
+.close-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    color: var(--text-secondary);
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.delete-button:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.action-buttons i {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.clothing-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.clothing-empty i {
+    width: 35px;
+    height: 35px;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.clothing-empty p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   MODAL
+============================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.clothing-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+
+    animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+}
+
+.modal-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 11px 18px;
+    cursor: pointer;
+}

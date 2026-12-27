@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance | MySpace Inventory</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/attendance.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/theme.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Topbar -->
+
+<!-- Navigation -->
+<header class="topbar">
+
+    <div class="topbar__brand">
+        <i data-lucide="layers"></i>
+        <h2>MySpace</h2>
+    </div>
+
+    <nav class="topbar__nav">
+
+        <a href="../index.html" class="nav-link workspace-home-link" aria-label="Kembali ke dashboard Mahasiswa App">
+                <i data-lucide="arrow-left"></i>
+                Mahasiswa App
+            </a>
+
+            <a href="index.html" class="nav-link">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+        </a>
+
+        <a href="clothing.html" class="nav-link">
+            <i data-lucide="shirt"></i>
+            Clothing
+        </a>
+
+        <a href="attendance.html" class="nav-link">
+            <i data-lucide="calendar-check"></i>
+            Attendance
+        </a>
+
+        <a href="inventory.html" class="nav-link">
+            <i data-lucide="package"></i>
+            Inventory
+        </a>
+
+        <a href="history.html" class="nav-link">
+            <i data-lucide="history"></i>
+            History
+        </a>
+
+        <a href="setting.html" class="nav-link">
+            <i data-lucide="settings"></i>
+            Settings
+        </a>
+
+    </nav>
+
+</header>
+
+    <!-- Main Content -->
+    <main class="attendance-content">
+
+        <!-- Page Header -->
+        <section class="attendance-header">
+
+            <div>
+                <p class="section-subtitle">PERSONAL INVENTORY</p>
+                <h1>Clothing Attendance</h1>
+
+                <p>
+                    Data penggunaan pakaian Kamu sehari-hari.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Weekly Overview -->
+        <section class="attendance-overview">
+
+            <div class="attendance-week-header">
+
+                <div>
+                    <h2>Minggu Ini</h2>
+                    <p id="week-range">Loading week...</p>
+                </div>
+
+                <div class="week-navigation">
+
+                    <button id="prev-week" type="button">
+                        Previous
+                    </button>
+
+                    <button id="today-week" type="button">
+                        Today
+                    </button>
+
+                    <button id="next-week" type="button">
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Attendance Table -->
+        <section class="attendance-section">
+
+            <div class="section-header">
+                <h2>Rekap Mingguan</h2>
+            </div>
+
+            <div class="attendance-table-wrapper">
+
+                <table class="attendance-table">
+
+                    <thead id="attendance-table-head">
+                    </thead>
+
+                    <tbody id="attendance-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="attendance-empty" class="attendance-empty" hidden>
+
+                <p>No attendance records for this week.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/attendance.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <title>Mahasiswa Finance | Student Edition</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i data-lucide="wallet"></i></div>
+                <div class="brand-text">
+                    <h2>Mahasiswa Finance</h2>
+                    <span>STUDENT EDITION</span>
+                </div>
+            </div>
+
+            <a class="workspace-home-link" href="../index.html" aria-label="Kembali ke dashboard Mahasiswa App">
+                <i data-lucide="arrow-left"></i><span>Mahasiswa App</span>
+            </a>
+
+            <nav class="sidebar-menu" aria-label="Navigasi utama">
+                <div class="menu-label">MAIN MENU</div>
+
+                <a href="#" class="menu-item active" aria-current="page">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" id="transactionsNav">
+                    <i data-lucide="arrow-left-right"></i><span>Transaksi</span>
+                </a>
+                <a href="#" class="menu-item" id="walletsNav">
+                    <i data-lucide="wallet"></i><span>Dompet</span>
+                </a>
+                <a href="#" class="menu-item" id="budgetsNav">
+                    <i data-lucide="chart-pie"></i><span>Anggaran</span>
+                </a>
+                <a href="#" class="menu-item" id="savingsNav">
+                    <i data-lucide="target"></i><span>Target Tabungan</span>
+                </a>
+
+                <div class="menu-label">ANALYTICS</div>
+                <a href="#" class="menu-item" id="reportsNav">
+                    <i data-lucide="chart-no-axes-combined"></i><span>Laporan Keuangan</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="menu-label">PREFERENCES</div>
+                <button type="button" class="menu-item menu-action" id="backupButton">
+                    <i data-lucide="download"></i><span>Backup Data</span>
+                </button>
+                <button type="button" class="menu-item menu-action" id="restoreButton">
+                    <i data-lucide="upload"></i><span>Restore Data</span>
+                </button>
+                <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+                <button type="button" class="menu-item menu-action" id="resetAllData">
+                    <i data-lucide="trash"></i><span>Reset Data</span>
+                </button>
+
+                <div class="sidebar-footer">
+                    <!-- <span>Mahasiswa Finance</span> -->
+                    <span>Ahmadkabirkhoirani.dev</span>
+                    <small>Version 1.1.0</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="icon-button menu-toggle" id="menuToggle"
+                        aria-label="Buka navigasi" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="page-title">
+                    <h2>Dashboard</h2>
+                    <p>Selamat datang di Mahasiswa Finance.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="primary-button" id="openTransactionModal" type="button">
+                        <i data-lucide="plus"></i><span>Tambah Transaksi</span>
+                    </button>
+                    <button class="icon-button" id="themeToggle"
+                            aria-label="Ubah tema" title="Ubah tema">
+                        <i data-lucide="sun-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section class="content">
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">RINGKASAN KEUANGAN</p>
+                        <h1>Financial Overview</h1>
+                        <p>Kelola keuanganmu dengan lebih bijak dan terencana.</p>
+                    </div>
+                    <div class="period-chip">
+                        <i data-lucide="calendar-days"></i>
+                        <span id="currentPeriod">Periode saat ini</span>
+                    </div>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <section class="summary-grid" aria-label="Ringkasan keuangan">
+                    <article class="summary-card balance-card">
+                        <div class="card-topline">
+                            <span>Total Saldo</span>
+                            <span class="card-icon"><i data-lucide="wallet"></i></span>
+                        </div>
+                        <h2 id="totalBalance">Rp0</h2>
+                        <p>Pemasukan dikurangi pengeluaran</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="card-topline">
+                            <span>Total Pemasukan</span>
+                            <span class="card-icon income-icon"><i data-lucide="trending-up"></i></span>
+                        </div>
+                        <h2 class="income-text" id="totalIncome">Rp0</h2>
+                        <p>Pemasukan periode ini</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="card-topline">
+                            <span>Total Pengeluaran</span>
+                            <span class="card-icon expense-icon"><i data-lucide="trending-down"></i></span>
+                        </div>
+                        <h2 class="expense-text" id="totalExpense">Rp0</h2>
+                        <p>Pengeluaran periode ini</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="card-topline">
+                            <span>Anggaran Tersisa</span>
+                            <span class="card-icon budget-icon"><i data-lucide="piggy-bank"></i></span>
+                        </div>
+                        <h2 id="remainingBudget">Rp0</h2>
+                        <p>Sisa dari anggaran bulanan</p>
+                    </article>
+                </section>
+
+                <!-- ANALYTICS ROW -->
+                <section class="dashboard-grid">
+                    <article class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Arus Keuangan</h3>
+                                <p>Pemasukan dan pengeluaran bulanan</p>
+                            </div>
+                            <span class="panel-badge">Bulanan</span>
+                        </div>
+
+                        <div id="dashboardCashflowChart" class="cashflow-chart" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"></div>
+                        <div class="chart-legend"><span><i class="legend-income"></i>Pemasukan</span><span><i class="legend-expense"></i>Pengeluaran</span></div>
+                    </article>
+
+                    <article class="panel budget-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Ringkasan Anggaran</h3>
+                                <p>Pantau batas pengeluaranmu</p>
+                            </div>
+                            <i data-lucide="wallet" class="heading-icon"></i>
+                        </div>
+
+                        <div id="dashboardBudgetSummary" class="dashboard-budget-summary"></div>
+                    </article>
+                </section>
+
+                <!-- RECENT TRANSACTIONS -->
+                <section class="panel transactions-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Transaksi Terakhir</h3>
+                            <p>Aktivitas keuangan yang baru dicatat</p>
+                        </div>
+                        <a href="#" class="text-link">Lihat semua <i data-lucide="arrow-right"></i></a>
+                    </div>
+
+                    <div id="recentTransactions" class="transaction-list">
+                        <div class="transaction-empty-state">
+                            <div class="empty-icon"><i data-lucide="receipt-text"></i></div>
+                            <strong>Belum ada transaksi</strong>
+                            <p>Transaksi yang kamu catat nantinya akan tampil di sini.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DASHBOARD NOTES -->
+                <section class="panel dashboard-notes" aria-labelledby="notesTitle">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="notesTitle">Catatan Harian</h3>
+                            <p>Catat pengingat atau rencana keuanganmu.</p>
+                        </div>
+                        <i data-lucide="notebook-pen" class="heading-icon"></i>
+                    </div>
+                    <form id="dashboardNotesForm">
+                        <div class="form-group">
+                            <label for="dashboardNotes">Catatan</label>
+                            <textarea id="dashboardNotes" rows="4" maxlength="3000" placeholder="Contoh: Siapkan dana untuk membeli buku kuliah minggu depan."></textarea>
+                        </div>
+                        <div class="notes-actions">
+                            <span id="notesStatus" role="status" aria-live="polite"></span>
+                            <button type="submit" class="primary-button"><i data-lucide="save"></i><span>Simpan Catatan</span></button>
+                        </div>
+                    </form>
+                    <div class="saved-notes">
+                        <h4>Catatan Tersimpan</h4>
+                            <p id="emptyNotes">Belum ada catatan tersimpan.</p>
+                        <div id="savedNotesList" class="saved-notes-list"></div>
+                    </div>
+                </section>
+
+                <!-- WALLET MANAGEMENT PAGE -->
+                <section id="walletsView" class="wallets-view" hidden>
+                    <div class="wallets-heading">
+                        <div>
+                            <p class="eyebrow">PENGELOLAAN KEUANGAN</p>
+                            <h1>Dompet Saya</h1>
+                            <p>Pantau saldo di setiap tempat penyimpanan uangmu.</p>
+                        </div>
+                        <div class="wallet-heading-actions">
+                            <button class="secondary-button" id="openTransferModal" type="button">
+                                <i data-lucide="arrow-left-right"></i><span>Pindah Dana</span>
+                            </button>
+                            <button class="primary-button" id="openWalletModal" type="button">
+                                <i data-lucide="plus"></i><span>Tambah Dompet</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="walletCards" class="wallet-grid"></div>
+                    <div class="panel wallet-transfer-panel">
+                        <div class="panel-heading">
+                            <div><h3>Riwayat Pindah Dana</h3><p>Perpindahan saldo antar-dompetmu.</p></div>
+                        </div>
+                        <div id="walletTransfersList" class="wallet-transfers-list"></div>
+                    </div>
+                </section>
+
+                <section id="budgetsView" class="budgets-view" hidden>
+                    <div class="budget-page-heading">
+                        <div><p class="eyebrow">PERENCANAAN KEUANGAN</p><h1>Anggaran Bulanan</h1><p>Tentukan batas pengeluaran untuk setiap kategori.</p></div>
+                        <label class="budget-month-picker"><span>Periode anggaran</span><input type="month" id="budgetMonth"></label>
+                    </div>
+                    <section class="panel smart-planner" aria-labelledby="smartTitle">
+                        <h2 id="smartTitle">Smart Budget Planner</h2>
+                        <p>Bagi dana secara otomatis, lalu sesuaikan alokasinya dengan kebutuhanmu.</p>
+                        <div class="smart-fields">
+                            <label>Periode<select id="smartPeriod"><option value="monthly">Bulanan</option><option value="weekly">Mingguan</option></select></label>
+                            <label id="smartWeekWrap" hidden>Pilih tanggal dalam minggu<input type="date" id="smartWeek"></label>
+                            <label>Total dana (Rp)<input type="number" id="smartTotal" min="1" step="1" placeholder="3000000"></label>
+                        </div>
+                        <div class="smart-actions"><button class="primary-button" type="button" id="smartGenerate">Buat Anggaran Otomatis</button><button class="secondary-button" type="button" id="smartLoad">Muat Anggaran Tersimpan</button><button class="secondary-button" type="button" id="smartReset">Reset</button></div>
+                        <p id="smartPeriodLabel"></p>
+                        <div id="smartRows" class="smart-rows"></div>
+                        <div id="smartSummary" aria-live="polite"></div>
+                        <button class="primary-button" type="button" id="smartSave" disabled>Simpan Anggaran</button>
+                        <p id="smartMessage" role="status"></p>
+                    </section>
+                    <div class="budget-intro panel"><div class="budget-intro-icon"><i data-lucide="lightbulb"></i></div><div><strong>Rencanakan sebelum membelanjakan.</strong><p>Masukkan batas anggaran tiap kategori. Pengeluaran dihitung otomatis dari transaksi yang sudah dicatat pada bulan terpilih.</p></div></div>
+                    <form id="budgetForm"><div id="budgetCategoryList" class="budget-category-list"></div><div class="budget-form-footer"><p id="budgetSaveMessage" role="status">Atur nominal setiap kategori, lalu simpan perubahan.</p><button class="primary-button" type="submit"><i data-lucide="save"></i><span>Simpan Anggaran</span></button></div></form>
+                </section>
+
+
+                <!-- SAVINGS GOALS PAGE -->
+                <section id="savingsView" class="savings-view" hidden>
+                    <div class="savings-page-heading">
+                        <div>
+                            <p class="eyebrow">TUJUAN KEUANGAN</p>
+                            <h1>Target Tabungan</h1>
+                            <p>Satu langkah kecil hari ini, lebih dekat dengan tujuanmu.</p>
+                        </div>
+                    </div>
+
+                    <form id="savingsGoalForm" class="savings-create-panel panel">
+                        <div class="savings-form-heading">
+                            <div class="savings-heading-icon"><i data-lucide="target"></i></div>
+                            <div>
+                                <strong>Buat target baru</strong>
+                                <p>Tentukan apa yang ingin kamu capai.</p>
+                            </div>
+                        </div>
+                        <div class="savings-form-grid">
+                            <label>
+                                <span>Nama target</span>
+                                <input type="text" id="savingsGoalName" maxlength="60" placeholder="Contoh: Laptop untuk kuliah" required>
+                            </label>
+                            <label>
+                                <span>Nominal tujuan (Rp)</span>
+                                <input type="number" id="savingsGoalAmount" min="1" step="1000" placeholder="Contoh: 5000000" required>
+                            </label>
+                            <label>
+                                <span>Tabungan awal (Rp)</span>
+                                <input type="number" id="savingsGoalInitial" min="0" step="1000" value="0">
+                            </label>
+                            <label>
+                                <span>Tenggat waktu</span>
+                                <input type="date" id="savingsGoalDeadline">
+                            </label>
+                        </div>
+                        <div class="savings-form-footer">
+                            <p id="savingsGoalMessage" role="status">Buat target sesuai kemampuan dan kebutuhanmu.</p>
+                            <button class="primary-button" type="submit"><i data-lucide="plus"></i><span>Simpan Target</span></button>
+                        </div>
+                    </form>
+
+                    <div class="savings-list-heading">
+                        <div><h2>Target yang sedang berjalan</h2><p id="savingsGoalCount">Belum ada target tabungan.</p></div>
+                    </div>
+                    <div id="savingsGoalList" class="savings-goal-list"></div>
+                </section>
+
+                <!-- FINANCIAL REPORT PAGE -->
+                <section id="reportsView" class="reports-view" hidden>
+                    <div class="reports-heading">
+                        <div><p class="eyebrow">ANALISIS KEUANGAN</p><h1>Laporan Keuangan</h1><p>Kenali pola pemasukan dan pengeluaranmu.</p></div>
+                        <label class="report-month-picker"><span>Pilih periode</span><input type="month" id="reportMonth"></label>
+                    </div>
+                    <div class="report-summary-grid">
+                        <article class="report-stat panel"><span>Total pemasukan</span><strong id="reportIncome">Rp0</strong></article>
+                        <article class="report-stat panel"><span>Total pengeluaran</span><strong id="reportExpense">Rp0</strong></article>
+                        <article class="report-stat panel"><span>Selisih bulan ini</span><strong id="reportNet">Rp0</strong></article>
+                    </div>
+                    <div class="report-columns">
+                        <article class="panel report-panel"><div class="panel-heading"><div><h3>Pengeluaran per kategori</h3><p>Kategori dengan pengeluaran terbesar ditampilkan lebih dulu.</p></div></div><div id="reportCategories" class="report-category-list"></div></article>
+                        <article class="panel report-panel"><div class="panel-heading"><div><h3>Financial Health</h3><p>Ringkasan kebiasaan keuangan pada periode terpilih.</p></div></div><div id="financialHealthContent" class="health-insights"></div></article>
+                    </div>
+                </section>
+
+                <!-- TRANSACTION HISTORY PAGE -->
+                <section id="transactionHistoryView" class="history-view" hidden>
+                    <div class="history-heading">
+                        <div>
+                            <p class="eyebrow">PENGELOLAAN KEUANGAN</p>
+                            <h1>Riwayat Transaksi</h1>
+                            <p>Telusuri dan kelola semua catatan keuanganmu.</p>
+                        </div>
+                        <button class="primary-button" id="historyAddButton" type="button">
+                            <i data-lucide="plus"></i><span>Tambah Transaksi</span>
+                        </button>
+                    </div>
+
+                    <div class="history-toolbar panel">
+                        <div class="search-field">
+                            <i data-lucide="search"></i>
+                            <input id="transactionSearch" type="search" placeholder="Cari kategori atau keterangan..." aria-label="Cari transaksi">
+                        </div>
+                        <div class="history-filters">
+                            <select id="transactionTypeFilter" aria-label="Filter jenis transaksi">
+                                <option value="semua">Semua jenis</option>
+                                <option value="pemasukan">Pemasukan</option>
+                                <option value="pengeluaran">Pengeluaran</option>
+                            </select>
+                            <input id="transactionStartDate" type="date" aria-label="Tanggal mulai">
+                            <input id="transactionEndDate" type="date" aria-label="Tanggal akhir">
+                            <button class="secondary-button" id="resetTransactionFilters" type="button">
+                                <i data-lucide="rotate-ccw"></i><span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel history-table-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Semua Transaksi</h3>
+                                <p id="transactionResultCount">0 transaksi</p>
+                            </div>
+                        </div>
+                        <div class="history-table-wrap">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th><th>Transaksi</th><th>Kategori</th><th>Dompet</th>
+                                        <th>Jenis</th><th>Nominal</th><th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionHistoryBody"></tbody>
+                            </table>
+                            <div id="transactionHistoryEmpty" class="history-empty" hidden>
+                                <div class="empty-icon"><i data-lucide="search-x"></i></div>
+                                <strong>Tidak ada transaksi ditemukan</strong>
+                                <p>Coba ubah kata kunci atau filter pencarianmu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+
+    <!-- TRANSACTION MODAL -->
+    <div class="modal-overlay" id="transactionModal" aria-hidden="true">
+        <section class="transaction-modal" role="dialog" aria-modal="true"
+                 aria-labelledby="transactionModalTitle">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">CATAT KEUANGAN</p>
+                    <h2 id="transactionModalTitle">Tambah Transaksi</h2>
+                    <p>Catat pemasukan atau pengeluaranmu hari ini.</p>
+                </div>
+                <button class="icon-button" id="closeTransactionModal" type="button"
+                        aria-label="Tutup formulir">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label>Jenis Transaksi</label>
+                    <div class="type-options">
+                        <label class="type-option income-option">
+                            <input type="radio" name="jenis" value="pemasukan" checked>
+                            <span><i data-lucide="trending-up"></i> Pemasukan</span>
+                        </label>
+                        <label class="type-option expense-option">
+                            <input type="radio" name="jenis" value="pengeluaran">
+                            <span><i data-lucide="trending-down"></i> Pengeluaran</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="transactionAmount">Nominal (Rupiah)</label>
+                        <div class="amount-input">
+                            <span>Rp</span>
+                            <input id="transactionAmount" name="nominal" type="number"
+                                   min="1" step="1" placeholder="Contoh: 50000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionCategory">Kategori</label>
+                        <select id="transactionCategory" name="kategori" required>
+                            <option value="">Pilih kategori</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Tanggal</label>
+                        <input id="transactionDate" name="tanggal" type="date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="transactionWallet">Sumber Dompet</label>
+                        <select id="transactionWallet" name="walletId" required>
+                            <option value="">Pilih dompet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="transactionNote">Keterangan <span>(opsional)</span></label>
+                        <textarea id="transactionNote" name="keterangan" rows="3"
+                                  maxlength="150" placeholder="Contoh: Uang makan mingguan"></textarea>
+                    </div>
+                </div>
+
+                <p class="form-error" id="transactionError" role="alert"></p>
+
+                <div class="modal-actions">
+                    <button class="secondary-button" id="cancelTransaction" type="button">Batal</button>
+                    <button class="primary-button" type="submit">
+                        <i data-lucide="save"></i><span>Simpan Transaksi</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- WALLET MODAL -->
+    <div class="modal-overlay" id="walletModal" aria-hidden="true">
+        <section class="transaction-modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+            <div class="modal-header">
+                <div><p class="eyebrow">DOMPET BARU</p><h2 id="walletModalTitle">Tambah Dompet</h2><p>Beri nama dan tentukan jenis dompetmu.</p></div>
+                <button class="icon-button" id="closeWalletModal" type="button" aria-label="Tutup"><i data-lucide="x"></i></button>
+            </div>
+            <form id="walletForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="walletName">Nama Dompet</label>
+                        <input id="walletName" maxlength="35" placeholder="Contoh: BCA, DANA, Dompet Tunai" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="walletType">Jenis Dompet</label>
+                        <select id="walletType" required>
+                            <option value="tunai">Tunai</option>
+                            <option value="bank">Rekening Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="form-error" id="walletError" role="alert"></p>
+                <div class="modal-actions">
+                    <button class="secondary-button" id="cancelWalletModal" type="button">Batal</button>
+                    <button class="primary-button" type="submit"><i data-lucide="save"></i><span>Simpan Dompet</span></button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- TRANSFER MODAL -->
+    <div class="modal-overlay" id="transferModal" aria-hidden="true">
+        <section class="transaction-modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+            <div class="modal-header">
+                <div><p class="eyebrow">ANTAR-DOMPET</p><h2 id="transferModalTitle">Pindah Dana</h2><p>Transfer tidak dihitung sebagai pemasukan atau pengeluaran.</p></div>
+                <button class="icon-button" id="closeTransferModal" type="button" aria-label="Tutup"><i data-lucide="x"></i></button>
+            </div>
+            <form id="transferForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="transferFrom">Dari Dompet</label>
+                        <select id="transferFrom" required></select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="transferTo">Ke Dompet</label>
+                        <select id="transferTo" required></select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="transferAmount">Nominal</label>
+                        <div class="amount-input"><span>Rp</span><input id="transferAmount" type="number" min="1" step="1" placeholder="Contoh: 50000" required></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="transferDate">Tanggal</label>
+                        <input id="transferDate" type="date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="transferNote">Keterangan <span>(opsional)</span></label>
+                        <textarea id="transferNote" rows="2" maxlength="120" placeholder="Contoh: Isi saldo e-wallet"></textarea>
+                    </div>
+                </div>
+                <p class="form-error" id="transferError" role="alert"></p>
+                <div class="modal-actions">
+                    <button class="secondary-button" id="cancelTransferModal" type="button">Batal</button>
+                    <button class="primary-button" type="submit"><i data-lucide="arrow-left-right"></i><span>Pindahkan Dana</span></button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/smart-budget.js"></script>
+    <script src="assets/js/reset.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B5BDB" />
+  <title>Academic Hub | Workspace Perkuliahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo"></div>
+        <div class="brand-text">
+          <h1>Academic Hub</h1>
+          <p>Mahasiswa system</p>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace Kuliah</div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-mini" id="sidebarProfileBtn" type="button" title="Edit profil mahasiswa">
+          <div class="avatar" id="sideAvatar">M</div>
+          <div class="profile-mini-info">
+            <strong id="sideName">Mahasiswa</strong>
+            <span id="sideNim">Profil Mahasiswa</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu"></button>
+        <div class="topbar-title-wrap">
+          <h2 class="topbar-title" id="topbarTitle">Beranda</h2>
+          <p class="topbar-sub" id="topbarSub">Ringkasan mahasiswa system</p>
+        </div>
+
+        <a class="workspace-home-link" href="../index.html" aria-label="Kembali ke dashboard Mahasiswa App">
+          <span aria-hidden="true">←</span> Mahasiswa App
+        </a>
+        <div class="topbar-spacer"></div>
+
+        <div class="search-box">
+          <span class="s-icon" id="searchIconWrap"></span>
+          <input id="globalSearch" type="search" placeholder="Cari tugas, MK, catatan..." />
+          <kbd>/</kbd>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema"></button>
+        <button class="btn btn-primary hide-xs" id="quickAddTopBtn" type="button">+ Tambah</button>
+      </header>
+
+      <main class="content" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav"></nav>
+  <button class="fab" id="mobileFab" type="button" aria-label="Tambah cepat"></button>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Tutup" style="width:34px;height:34px;border-radius:10px;"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="app.js"></script>
+</body>
+</html>

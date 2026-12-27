@@ -1,0 +1,166 @@
+
+/* ==============================
+   GLOBAL VARIABLES
+============================== */
+
+:root {
+    --bg-primary: #17171F;
+    --bg-secondary: #20202A;
+    --bg-card: #252530;
+    --accent: #A78BFA;
+    --accent-hover: #8B6FE8;
+    --text-primary: #F3F0FA;
+    --text-secondary: #A09CAB;
+    --border-color: #353440;
+    --success: #65C99A;
+    --warning: #E8B76B;
+    --danger: #E87979;
+
+}
+
+[data-theme="light"] {
+    --bg-primary: #F5F3FA;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --accent: #7655CC;
+    --accent-hover: #6845BD;
+    --text-primary: #252530;
+    --text-secondary: #625D70;
+    --border-color: #DDD8E8;
+    --success: #287D54;
+    --warning: #A16B21;
+    --danger: #B83E49;
+}
+
+/* ==============================
+   RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   TOPBAR
+============================== */
+
+.topbar {
+    width: 100%;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+
+    gap: 30px;
+}
+
+.topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar__brand i {
+    color: var(--accent);
+    width: 28px;
+    height: 28px;
+}
+
+.topbar__brand h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 13px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+
+    border-radius: 8px;
+    font-size: 13px;
+
+    transition: 0.25s ease;
+}
+
+.nav-link i {
+    width: 17px;
+    height: 17px;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+.nav-link.workspace-home-link {
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    white-space: nowrap;
+}
+
+.nav-link.workspace-home-link:hover {
+    border-color: var(--accent);
+    background: rgba(167, 139, 250, 0.12);
+}
+
+.nav-link.active {
+    color: var(--accent);
+    background: rgba(167, 139, 250, 0.12);
+}
+
+
+/* ==============================
+   COMMON SECTION
+============================== */
+
+.dashboard {
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.section-subtitle {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.welcome-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+}

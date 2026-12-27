@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MySpace Inventory | Settings</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/setting.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/theme.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+        <div class="topbar__brand">
+            <i data-lucide="package"></i>
+            <h2>MySpace</h2>
+        </div>
+
+        <nav class="topbar__nav">
+
+            <a href="../index.html" class="nav-link workspace-home-link" aria-label="Kembali ke dashboard Mahasiswa App">
+                <i data-lucide="arrow-left"></i>
+                Mahasiswa App
+            </a>
+
+            <a href="index.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="clothing.html" class="nav-link">
+                <i data-lucide="shirt"></i>
+                Clothing
+            </a>
+
+            <a href="attendance.html" class="nav-link">
+                <i data-lucide="calendar-check"></i>
+                Attendance
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <i data-lucide="package"></i>
+                Inventory
+            </a>
+
+            <a href="history.html" class="nav-link">
+                <i data-lucide="history"></i>
+                History
+            </a>
+
+            <a href="setting.html" class="nav-link active">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="settings-page">
+
+        <div class="settings-header">
+            <div>
+                <span class="section-label">PREFERENCES</span>
+                <h1>Settings</h1>
+                <p>Kelola preferensi aplikasi Kamu.</p>
+            </div>
+        </div>
+
+
+        <!-- Settings Content -->
+        <div class="settings-layout">
+
+            <!-- Profile Settings -->
+            <section class="settings-card" id="profile-settings">
+
+                <div class="settings-card__header">
+                    <div class="settings-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <!-- <h4>Profile Developer</h4> -->
+                        <h5>AHMAD KABIR KHOIRANI</h5>
+                        <p>Software Developer</p>
+                    </div>
+                </div>
+
+                <div class="settings-card__body">
+                    "Akan ada masa dimana kamu mengingat semua perjuangan yang sudah kamu lewati sebagai kenangan yang sangat berarti. 
+                    sudah mampu melewatinya meskipun dulu sangat membencinya".
+                </div>
+
+            </section>
+
+
+            <!-- Appearance Settings -->
+            <section class="settings-card" id="appearance-settings">
+
+                <div class="settings-card__header">
+                    <div class="settings-icon">
+                        <i data-lucide="palette"></i>
+                    </div>
+
+                    <div>
+                        <h2>Appearance</h2>
+                        <p>Sesuaikan tampilan aplikasi Kamu.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card__body">
+
+                    <div class="setting-option">
+                        <div>
+                            <h3>Pilih Mode</h3>
+                            <p>Gunakan antarmuka yang kamu inginkan.</p>
+                        </div>
+                     <!-- <label class="toggle-switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="toggle-slider"></span>
+                          </label> -->
+                        <button
+                            id="theme-toggle"
+                            class="theme-toggle"
+                            type="button"
+                            aria-label="Ganti mode gelap atau terang"
+                            aria-pressed="false"
+                        >
+                            <span class="icon" aria-hidden="true">
+                            <i data-lucide="moon"></i>
+                            </span>
+                            <span class="label">Mode Gelap</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Data Management -->
+            <section class="settings-card" id="data-settings">
+
+                <div class="settings-card__header">
+                    <div class="settings-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div>
+                        <h2>Data Management</h2>
+                        <p>Kelola data aplikasi yang tersimpan.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card__body">
+
+                    <div class="setting-option">
+                        <div>
+                            <h3>Export Data</h3>
+                            <p>Download inventory data dengan format JSON file.</p>
+                        </div>
+
+                        <button type="button" id="export-data" class="settings-button">
+                            Export
+                        </button>
+                    </div>
+
+                    <div class="setting-option">
+                        <div>
+                            <h3>Import Data</h3>
+                            <p>Pulihkan data dari cadangan JSON.</p>
+                        </div>
+
+                        <button type="button" id="import-data" class="settings-button">
+                            Import
+                        </button>
+
+                        <input
+                            type="file"
+                            id="import-file"
+                            accept=".json,application/json"
+                            hidden
+                        >
+                    </div>
+
+                    <div class="setting-option danger-option">
+                        <div>
+                            <h3>Clear All Data</h3>
+                            <p>Hapus semua data aplikasi secara permanen.</p>
+                        </div>
+
+                        <button type="button" id="clear-data" class="danger-button">
+                            Clear Data
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- feedback -->
+            <section class="settings-card" id="feedback-settings">
+
+                <div class="settings-card__header">
+                    <div class="settings-icon">
+                        <i data-lucide="mail"></i>
+                    </div>
+
+                    <div>
+                        <h2>Feedback </h2>
+                        <p>Bagikan pendapat Kamu mengenai aplikasi Ini.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card__body">
+        <div class="notes-editor">
+        <form id="notes-form">
+                <textarea
+                id="note-content"
+                placeholder="Write something you want to remember..."
+                maxlength="1000"
+                rows="4"
+                required
+                ></textarea>
+                <div class="notes-editor__footer">
+                <div class="notes-actions">
+                    
+                    <button type="submit" class="notes-save-button" id="send-note">
+                    <i data-lucide="send"></i>
+                    <span>Submit</span>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+        </div>
+                </div>
+
+            </section>
+
+            <!-- About Application -->
+            <section class="settings-card" id="about-settings">
+
+                <div class="settings-card__header">
+                    <div class="settings-icon">
+                        <i data-lucide="info"></i>
+                    </div>
+
+                    <div>
+                        <h2>About Application</h2>
+                        <p>Application information.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card__body">
+
+                    <div class="about-info">
+                        <span>Application Name</span>
+                        <strong>MySpace Inventory</strong>
+                    </div>
+
+                    <div class="about-info">
+                        <span>Version</span>
+                        <strong>1.0.0</strong>
+                    </div>
+
+                    <div class="about-info">
+                        <span>Description</span>
+                        <strong>Personal Belongings Management System</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/setting.js"></script>
+    <script src="js/send.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+    lucide.createIcons();
+    </script>
+
+</body>
+</html>

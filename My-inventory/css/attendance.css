@@ -1,0 +1,168 @@
+
+/* ================================
+   ATTENDANCE PAGE
+================================ */
+.attendance-content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.attendance-overview,
+.attendance-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* Weekly Header */
+
+.attendance-week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.attendance-week-header h2 {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.attendance-week-header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+
+/* Week Navigation */
+
+.week-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.week-navigation button {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.week-navigation button:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+
+/* Attendance Section */
+
+.attendance-section .section-header {
+    margin-bottom: 1.25rem;
+}
+
+.attendance-section .section-header h2 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+
+/* Attendance Table */
+
+.attendance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.attendance-table th,
+.attendance-table td {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.attendance-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    background: var(--bg-secondary);
+}
+
+.attendance-table td {
+    color: var(--text-primary);
+}
+
+.attendance-table th:first-child,
+.attendance-table td:first-child {
+    text-align: left;
+    min-width: 150px;
+}
+
+
+/* Attendance Indicator */
+
+.attendance-mark {
+    color: var(--success);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.attendance-missing {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+
+/* Empty State */
+
+.attendance-empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .attendance-overview,
+    .attendance-section {
+        padding: 1rem;
+    }
+
+    .attendance-week-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .week-navigation {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .week-navigation button {
+        flex: 1;
+        padding: 0.65rem 0.4rem;
+        font-size: 0.78rem;
+    }
+
+}
